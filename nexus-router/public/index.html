@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus // Intelligent Routing Platform</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <div class="logo-icon"></div>
+      <h1>Nexus <span>// Security &amp; Routing Operations</span></h1>
+    </div>
+    <div class="system-meta">
+      <div class="status-indicator">
+        <span>DB Status:</span>
+        <div id="db-status-dot" class="status-dot"></div>
+        <span id="db-status-text">Online</span>
+      </div>
+      <div class="status-indicator">
+        <span>API Status:</span>
+        <div id="api-status-dot" class="status-dot"></div>
+        <span id="api-status-text">Online</span>
+      </div>
+      <div class="refresh-controls">
+        <span class="refresh-label">Auto-refresh (5s)</span>
+        <button id="refresh-now-btn" class="refresh-btn" title="Refresh Now">
+          &#8635;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Metrics Grid -->
+    <section class="dashboard-grid">
+      <!-- Total Requests -->
+      <div class="card metric-card card-cyan">
+        <div class="metric-info">
+          <h3>Total Ingested</h3>
+          <div id="metric-total-requests" class="metric-value">0</div>
+        </div>
+        <div class="metric-icon">&#8644;</div>
+      </div>
+      <!-- Total Routes -->
+      <div class="card metric-card card-blue">
+        <div class="metric-info">
+          <h3>Decisions Made</h3>
+          <div id="metric-total-routes" class="metric-value">0</div>
+        </div>
+        <div class="metric-icon">&#9582;</div>
+      </div>
+      <!-- Average Latency -->
+      <div class="card metric-card card-orange">
+        <div class="metric-info">
+          <h3>Avg Latency</h3>
+          <div id="metric-avg-latency" class="metric-value">0 ms</div>
+        </div>
+        <div class="metric-icon">&#9201;</div>
+      </div>
+      <!-- Success Rate -->
+      <div class="card metric-card card-green">
+        <div class="metric-info">
+          <h3>Success Rate</h3>
+          <div id="metric-success-rate" class="metric-value">100%</div>
+        </div>
+        <div class="metric-icon">&#10004;</div>
+      </div>
+    </section>
+
+    <!-- Main Content Panel Layout -->
+    <section class="main-layout">
+      <!-- Left Panel: Lists -->
+      <div class="panel">
+        <!-- Recent Requests -->
+        <div class="card">
+          <div class="panel-header">
+            <h2 class="panel-title">Real-time Request Ingestion Stream</h2>
+          </div>
+          <br>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>ID</th>
+                  <th>Source</th>
+                  <th>Priority</th>
+                  <th>Payload Preview</th>
+                </tr>
+              </thead>
+              <tbody id="requests-table-body">
+                <tr>
+                  <td colspan="5" style="text-align: center; color: var(--text-muted);">No requests processed yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Recent Route Decisions -->
+        <div class="card">
+          <div class="panel-header">
+            <h2 class="panel-title">Orchestration Decisions &amp; Explanations</h2>
+          </div>
+          <br>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Req ID</th>
+                  <th>Classification Route</th>
+                  <th>Confidence</th>
+                  <th>Decision Rationale</th>
+                </tr>
+              </thead>
+              <tbody id="routes-table-body">
+                <tr>
+                  <td colspan="4" style="text-align: center; color: var(--text-muted);">No route decisions recorded.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Side Stats / Logs -->
+      <div class="panel">
+        <!-- Distribution breakdown -->
+        <div class="card">
+          <h2 class="panel-title">Route Distribution</h2>
+          <br>
+          <div class="distribution-list" id="distribution-container">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Logs Stream -->
+        <div class="card">
+          <h2 class="panel-title">Security &amp; Engine Logs</h2>
+          <br>
+          <div class="log-stream" id="logs-container">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    NEXUS INTELLIGENT ROUTING ENGINE &copy; 2026 // SOC DASHBOARD LIVE
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
